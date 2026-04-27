@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.till.controller.MainController"
+            style="-fx-background-color: #1a1a2e;">
+
+    <top>
+        <HBox alignment="CENTER" style="-fx-background-color: #16213e; -fx-padding: 12;">
+            <Label text="Till POS System"
+                   style="-fx-font-size: 22; -fx-font-weight: bold; -fx-text-fill: white;"/>
+        </HBox>
+    </top>
+
+    <center>
+        <HBox spacing="0">
+
+            <!-- LEFT: Products -->
+            <VBox spacing="10" HBox.hgrow="ALWAYS"
+                  style="-fx-background-color: #f0f2f5; -fx-padding: 15;">
+                <Label text="Select Category"
+                       style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: #333;"/>
+                <FlowPane fx:id="categoryPane" hgap="8" vgap="8"/>
+                <Label fx:id="productSectionLabel" text="All Products"
+                       style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #333;"/>
+                <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS"
+                            style="-fx-background: transparent; -fx-background-color: transparent;">
+                    <FlowPane fx:id="productPane" hgap="10" vgap="10" prefWrapLength="600"/>
+                </ScrollPane>
+            </VBox>
+
+            <!-- RIGHT: Cart -->
+            <VBox spacing="8" prefWidth="440"
+                  style="-fx-background-color: white; -fx-padding: 12; -fx-border-color: #ddd; -fx-border-width: 0 0 0 1;">
+
+                <Label text="Current Order"
+                       style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: #333;"/>
+
+                <TableView fx:id="cartTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="nameCol"     text="Item"     prefWidth="130"/>
+                        <TableColumn fx:id="qtyCol"      text="Qty"      prefWidth="40"/>
+                        <TableColumn fx:id="priceCol"    text="Price"    prefWidth="60"/>
+                        <TableColumn fx:id="subtotalCol" text="Subtotal" prefWidth="70"/>
+                        <TableColumn fx:id="actionCol"   text="Actions"  prefWidth="100"/>
+                    </columns>
+                </TableView>
+
+                <!-- Discount info -->
+                <Label fx:id="discountLabel" text=""
+                       style="-fx-text-fill: #e74c3c; -fx-font-size: 12; -fx-font-weight: bold;"/>
+
+                <!-- Cart action buttons -->
+                <HBox alignment="CENTER_RIGHT" spacing="10">
+                    <Button fx:id="addBagBtn" text="＋ Bag 30p"
+                            style="-fx-background-color: #7f8c8d; -fx-text-fill: white; -fx-font-size: 12; -fx-cursor: hand; -fx-background-radius: 4;"/>
+                    <Button fx:id="discountBtn" text="Discount"
+                            style="-fx-background-color: #e67e22; -fx-text-fill: white; -fx-font-size: 12; -fx-font-weight: bold; -fx-cursor: hand; -fx-background-radius: 4;"/>
+                    <Button fx:id="splitBillBtn" text="Split Bill"
+                            style="-fx-background-color: #2980b9; -fx-text-fill: white; -fx-font-size: 12; -fx-font-weight: bold; -fx-cursor: hand; -fx-background-radius: 4;"/>
+                    <Button fx:id="clearBtn" text="Clear Basket"
+                            style="-fx-background-color: #e0e0e0; -fx-text-fill: #333; -fx-font-size: 12; -fx-cursor: hand; -fx-background-radius: 4;"/>
+                </HBox>
+
+                <HBox alignment="CENTER_RIGHT">
+                    <Label fx:id="totalLabel" text="Total: £0.00"
+                           style="-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #222;"/>
+                </HBox>
+            </VBox>
+        </HBox>
+    </center>
+
+    <bottom>
+        <HBox spacing="8" alignment="CENTER_LEFT"
+              style="-fx-background-color: #16213e; -fx-padding: 10;">
+            <Label text="Cash given:" style="-fx-text-fill: white; -fx-font-size: 13;"/>
+            <TextField fx:id="cashField" promptText="Enter amount" prefWidth="120"
+                       style="-fx-font-size: 13;"/>
+            <Button fx:id="payCashBtn" text="Pay with Cash" prefHeight="40"
+                    style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-size: 13; -fx-font-weight: bold; -fx-cursor: hand;"/>
+            <Button fx:id="payCardBtn" text="Pay with Card" prefHeight="40"
+                    style="-fx-background-color: #2980b9; -fx-text-fill: white; -fx-font-size: 13; -fx-font-weight: bold; -fx-cursor: hand;"/>
+            <Button fx:id="receiptBtn" text="Receipt" prefHeight="40"
+                    style="-fx-background-color: #16a085; -fx-text-fill: white; -fx-font-size: 13; -fx-cursor: hand;"/>
+            <Button fx:id="refundBtn" text="Return / Refund" prefHeight="40"
+                    style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-size: 13; -fx-font-weight: bold; -fx-cursor: hand;"/>
+            <Button fx:id="endOfDayBtn" text="End of Day" prefHeight="40"
+                    style="-fx-background-color: #7f8c8d; -fx-text-fill: white; -fx-font-size: 13; -fx-cursor: hand;"/>
+            <Button fx:id="adminBtn" text="Admin (Stock)" prefHeight="40"
+                    style="-fx-background-color: #8e44ad; -fx-text-fill: white; -fx-font-size: 13; -fx-cursor: hand;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="logoutBtn" text="Logout" prefHeight="40"
+                    style="-fx-background-color: #c0392b; -fx-text-fill: white; -fx-font-size: 13; -fx-font-weight: bold; -fx-cursor: hand;"/>
+            <Label fx:id="statusLabel" text="Ready"
+                   style="-fx-text-fill: #aaa; -fx-font-size: 11;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
